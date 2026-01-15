@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/jpeg" href="/logo.jpg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MD Dropshipping Store - Quality Fashion & Lifestyle Products</title>
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#1A2A80" />
+    <meta name="msapplication-TileColor" content="#1A2A80" />
+    <meta name="msapplication-navbutton-color" content="#1A2A80" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    
+    <!-- Apple Touch Icons -->
+    <link rel="apple-touch-icon" href="/logo.jpg" />
+    <link rel="apple-touch-icon" sizes="152x152" href="/logo.jpg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/logo.jpg" />
+    <link rel="apple-touch-icon" sizes="167x167" href="/logo.jpg" />
+    
+    <!-- Apple Web App -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="MD Store" />
+    
+    <!-- Microsoft Tiles -->
+    <meta name="msapplication-TileImage" content="/logo.jpg" />
+    <meta name="msapplication-square70x70logo" content="/logo.jpg" />
+    <meta name="msapplication-square150x150logo" content="/logo.jpg" />
+    <meta name="msapplication-wide310x150logo" content="/logo.jpg" />
+    <meta name="msapplication-square310x310logo" content="/logo.jpg" />
+    
+    <!-- SEO and Social Media -->
+    <meta name="description" content="Your premier destination for curated fashion and lifestyle products. Quality, style, and value in perfect harmony." />
+    <meta name="keywords" content="fashion, lifestyle, dropshipping, online store, quality products, MD Store" />
+    <meta name="author" content="MD Store" />
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="MD Dropshipping Store - Quality Fashion & Lifestyle Products" />
+    <meta property="og:description" content="Your premier destination for curated fashion and lifestyle products. Quality, style, and value in perfect harmony." />
+    <meta property="og:image" content="/logo.jpg" />
+    <meta property="og:url" content="https://mddropshipping.store" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="MD Store" />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MD Dropshipping Store - Quality Fashion & Lifestyle Products" />
+    <meta name="twitter:description" content="Your premier destination for curated fashion and lifestyle products. Quality, style, and value in perfect harmony." />
+    <meta name="twitter:image" content="/logo.jpg" />
+    
+    <!-- Additional PWA Meta Tags -->
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="MD Store" />
+    <meta name="format-detection" content="telephone=no" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    
+    <!-- PWA Installation Script -->
+    <script>
+      // Register Service Worker (if available)
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/sw.js')
+            .then((registration) => {
+              console.log('SW registered: ', registration);
+            })
+            .catch((registrationError) => {
+              console.log('SW registration failed: ', registrationError);
+            });
+        });
+      }
+      
+      // PWA Install Prompt
+      let deferredPrompt;
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        
+        // Show install button or banner
+        const installBanner = document.createElement('div');
+        installBanner.innerHTML = `
+          <div style="
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #1A2A80, #3B38A0);
+            color: white;
+            padding: 16px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-family: system-ui, -apple-system, sans-serif;
+          ">
+            <div>
+              <div style="font-weight: bold; margin-bottom: 4px;">Install MD Store</div>
+              <div style="font-size: 14px; opacity: 0.9;">Get the full app experience</div>
+            </div>
+            <div>
+              <button onclick="this.parentElement.parentElement.parentElement.remove()" style="
+                background: rgba(255,255,255,0.2);
+                border: none;
+                color: white;
+                padding: 8px 12px;
+                border-radius: 6px;
+                margin-right: 8px;
+                cursor: pointer;
+              ">Later</button>
+              <button onclick="installPWA()" style="
+                background: white;
+                border: none;
+                color: #1A2A80;
+                padding: 8px 16px;
+                border-radius: 6px;
+                font-weight: bold;
+                cursor: pointer;
+              ">Install</button>
+            </div>
+          </div>
+        `;
+        document.body.appendChild(installBanner);
+        
+        // Auto-hide after 10 seconds
+        setTimeout(() => {
+          if (installBanner.parentElement) {
+            installBanner.remove();
+          }
+        }, 10000);
+      });
+      
+      function installPWA() {
+        if (deferredPrompt) {
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then((choiceResult) => {
+            if (choiceResult.outcome === 'accepted') {
+              console.log('User accepted the install prompt');
+            }
+            deferredPrompt = null;
+          });
+        }
+        // Remove install banner
+        const banner = document.querySelector('[style*="position: fixed"]');
+        if (banner) banner.remove();
+      }
+      
+      // Track app installation
+      window.addEventListener('appinstalled', (evt) => {
+        console.log('MD Store PWA was installed');
+      });
+    </script>
+  </body>
+</html>

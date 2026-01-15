@@ -1,0 +1,48 @@
+═══════════════════════════════════════════════════════════════
+  ADMIN LOGIN FIXED - CREATE YOUR ACCOUNT NOW
+═══════════════════════════════════════════════════════════════
+
+The admin login system is now working! You can create a new
+admin account directly from the login page.
+
+═══════════════════════════════════════════════════════════════
+  QUICK START (3 STEPS)
+═══════════════════════════════════════════════════════════════
+
+1. Go to: https://mddrops.store/admin
+   (or click "Admin" in the header)
+
+2. Click "Create one" (below the Sign In button)
+
+3. Fill in the signup form:
+   - Email: admin@mdstore.com (or your email)
+   - Password: YourPassword123
+   - Confirm: YourPassword123
+   - Click "Create Account"
+
+4. After success message, click "Back to Login"
+
+5. Sign in with your email and password
+
+✓ Done! You're now in the admin dashboard!
+
+═══════════════════════════════════════════════════════════════
+  WHAT YOU CAN DO NOW
+═══════════════════════════════════════════════════════════════
+
+✓ Add products with images and videos
+✓ Edit products
+✓ Delete products
+✓ Manage inventory
+✓ Set prices and discounts
+✓ View all products
+
+═══════════════════════════════════════════════════════════════
+  NOTES
+═══════════════════════════════════════════════════════════════
+
+• Password must be 6+ characters
+• Passwords must match in confirmation
+• One email = one admin account
+• Can create multiple accounts if needed
+• See ADMIN-SETUP.md for detailed instructions

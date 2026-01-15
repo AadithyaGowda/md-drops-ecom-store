@@ -1,0 +1,56 @@
+═══════════════════════════════════════════════════════════════
+  🚨 BLANK PAGE FIX - FOLLOW THESE STEPS EXACTLY 🚨
+═══════════════════════════════════════════════════════════════
+
+Your site (mddrops.store) shows a blank page because environment
+variables are MISSING in your hosting platform.
+
+═══════════════════════════════════════════════════════════════
+  STEP-BY-STEP FIX (5 MINUTES)
+═══════════════════════════════════════════════════════════════
+
+1. Go to: https://app.netlify.com/
+
+2. Click on your site (mddrops)
+
+3. Click: Site settings (top menu)
+
+4. Click: Environment variables (left sidebar)
+
+5. Click: "Add a variable" button
+
+6. ADD FIRST VARIABLE:
+   - Key: VITE_SUPABASE_URL
+   - Value: https://0ec90b57d6e95fcbda19832f.supabase.co
+   - Click "Create variable"
+
+7. ADD SECOND VARIABLE:
+   - Click "Add a variable" again
+   - Key: VITE_SUPABASE_ANON_KEY
+   - Value: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJib2x0IiwicmVmIjoiMGVjOTBiNTdkNmU5NWZjYmRhMTk4MzJmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTg4ODE1NzQsImV4cCI6MTc1ODg4MTU3NH0.9I8-U0x86Ak8t2DGaIk0HfvTSLsAyzdnz-Nw00mMkKw
+   - Click "Create variable"
+
+8. REDEPLOY YOUR SITE:
+   - Click "Deploys" (top menu)
+   - Click "Trigger deploy"
+   - Select "Deploy site"
+   - Wait 1-2 minutes
+
+9. CLEAR BROWSER CACHE:
+   - Windows: Press Ctrl + Shift + R
+   - Mac: Press Cmd + Shift + R
+
+10. Visit: https://mddrops.store ✅
+
+═══════════════════════════════════════════════════════════════
+  IMPORTANT NOTES
+═══════════════════════════════════════════════════════════════
+
+✓ You MUST add BOTH variables
+✓ You MUST redeploy after adding variables
+✓ You MUST clear browser cache
+✓ If still blank, try incognito/private window
+
+═══════════════════════════════════════════════════════════════
+
+For detailed instructions, see: DEPLOYMENT.md
